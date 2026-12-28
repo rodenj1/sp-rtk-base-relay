@@ -310,20 +310,36 @@ from sp_rtk_base_relay import RelayEngine
 from sp_rtk_base_relay.config import InputConfig, DestinationConfig
 
 # 1. Create engine with input source
-engine = RelayEngine(InputConfig(source="tcp", config={"host": "192.168.1.100", "port": 3000}))
+engine = RelayEngine(
+    InputConfig(source="tcp", config={"host": "192.168.1.100", "port": 3000})
+)
 
 # 2. Start with destinations
-engine.start([
-    DestinationConfig(name="rtk2go", type="ntrip", enabled=True,
-                      config={"caster": "rtk2go.com", "port": 2101,
-                              "mountpoint": "MY_MOUNT", "password": "pass"}),
-])
+engine.start(
+    [
+        DestinationConfig(
+            name="rtk2go",
+            type="ntrip",
+            enabled=True,
+            config={
+                "caster": "rtk2go.com",
+                "port": 2101,
+                "mountpoint": "MY_MOUNT",
+                "password": "pass",
+            },
+        ),
+    ]
+)
 
 # 3. Hot-add a destination while running
-engine.add_destination(DestinationConfig(
-    name="local_tcp", type="tcp_server", enabled=True,
-    config={"host": "0.0.0.0", "port": 5016}
-))
+engine.add_destination(
+    DestinationConfig(
+        name="local_tcp",
+        type="tcp_server",
+        enabled=True,
+        config={"host": "0.0.0.0", "port": 5016},
+    )
+)
 
 # 4. Get typed status snapshot
 status = engine.get_status()

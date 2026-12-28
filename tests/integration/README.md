@@ -311,9 +311,7 @@ class TestNewFeature:
     """Test description."""
 
     def test_new_functionality(
-        self,
-        connected_tcp_input: TCPInputSource,
-        skip_if_no_hardware: None
+        self, connected_tcp_input: TCPInputSource, skip_if_no_hardware: None
     ) -> None:
         """Test description.
 

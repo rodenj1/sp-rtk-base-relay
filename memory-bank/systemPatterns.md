@@ -75,10 +75,11 @@ SP-Base-Relay v2.0 transforms from a single-destination relay into a multi-desti
 class InputSource(ABC):
     @abstractmethod
     def connect(self) -> bool: ...
-    @abstractmethod  
+    @abstractmethod
     def read_data(self) -> bytes | None: ...
     @abstractmethod
     def disconnect(self) -> None: ...
+
 
 # Destinations (v2 NEW)
 class BaseDestination(ABC):

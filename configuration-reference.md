@@ -587,10 +587,14 @@ from sp_rtk_base_relay.config import InputConfig
 input_cfg = InputConfig(source="tcp", config={"host": "192.168.1.100", "port": 3000})
 
 # Serial input
-input_cfg = InputConfig(source="serial", config={"port": "/dev/ttyUSB0", "baudrate": 57600})
+input_cfg = InputConfig(
+    source="serial", config={"port": "/dev/ttyUSB0", "baudrate": 57600}
+)
 
 # Bluetooth input
-input_cfg = InputConfig(source="bluetooth", config={"device_address": "AA:BB:CC:DD:EE:FF", "channel": 1})
+input_cfg = InputConfig(
+    source="bluetooth", config={"device_address": "AA:BB:CC:DD:EE:FF", "channel": 1}
+)
 ```
 
 ### DestinationConfig
@@ -603,8 +607,12 @@ surepath = DestinationConfig(
     name="surepath",
     type="surepath",
     enabled=True,
-    config={"host": "server.example.com", "port": 50010,
-            "username": "USER01", "password": "abc1"},
+    config={
+        "host": "server.example.com",
+        "port": 50010,
+        "username": "USER01",
+        "password": "abc1",
+    },
 )
 
 # NTRIP destination
@@ -613,8 +621,13 @@ rtk2go = DestinationConfig(
     type="ntrip",
     enabled=True,
     filter={"mode": "blocklist", "message_ids": [4072]},
-    config={"caster": "rtk2go.com", "port": 2101,
-            "mountpoint": "MY_MOUNT", "password": "pass", "version": "2.0"},
+    config={
+        "caster": "rtk2go.com",
+        "port": 2101,
+        "mountpoint": "MY_MOUNT",
+        "password": "pass",
+        "version": "2.0",
+    },
 )
 
 # TCP server destination

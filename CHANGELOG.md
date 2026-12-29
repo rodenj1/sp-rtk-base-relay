@@ -1,3 +1,10 @@
+## v4.3.1 (2026-12-29)
+
+- chore(deps): lock-file maintenance and dev-dependency security updates
+  (filelock 4.3.0, pylint, pygments, pyarrow, pytest, virtualenv); no
+  runtime dependency changes.
+- style: format Markdown code blocks for ruff 0.17.
+
 ## v4.3.0 (2026-11-25)
 
 - feat(bluetooth): read a device's Module name and list devices for a scan
